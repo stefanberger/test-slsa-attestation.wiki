@@ -138,3 +138,6 @@ ka1IrKPRpSV+3rSYA+A7PWvZSpgvAv+guNojewZTqD4TvUPp4/ERmjMCMQDE3BYx
 -----END CERTIFICATE-----
 
 ```
+
+The additional OIDs found in the certificate are described [here](https://github.com/sigstore/fulcio/blob/main/docs/oid-info.md#136141572641--fulcio)
+
