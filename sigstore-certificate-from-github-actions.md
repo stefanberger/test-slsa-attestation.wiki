@@ -1,3 +1,26 @@
+# gh-action-sigstore-python
+
+Source: [https://github.com/sigstore/gh-action-sigstore-python](https://github.com/sigstore/gh-action-sigstore-python)
+
+Verify:
+
+```
+$ python -m sigstore verify 
+   identity \
+   --bundle output2.sigstore.json \
+   --cert-oidc-issuer 'https://token.actions.githubusercontent.com' \
+   --cert-identity 'https://github.com/stefanberger/test-slsa-attestation/.github/workflows/publish.yml@refs/tags/v0.0.15' \
+   output2
+OK: output2
+
+$ python -m sigstore verify
+   github \
+   --bundle output2.sigstore.json \
+   --cert-identity 'https://github.com/stefanberger/test-slsa-attestation/.github/workflows/publish.yml@refs/tags/v0.0.15' \
+   output2
+OK: output2
+```
+
 ```
 $ jq .verificationMaterial.certificate.rawBytes < output2.sigstore.json | tr -d \"  | base64 -d | openssl x509 -inform der -text
 Certificate:
