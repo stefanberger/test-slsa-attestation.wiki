@@ -19,6 +19,8 @@ PASSED: SLSA verification passed
 
 ## Details
 
+The payload of multiple.intoto.jsonl contains a copy of the data provided by the [push webhook](https://docs.github.com/en/webhooks/webhook-events-and-payloads#push)
+
 ```
 $ jq .payload < multiple.intoto.jsonl  | tr -d \" | base64 -d | jq
 {
