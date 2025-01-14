@@ -1,3 +1,24 @@
+# slsa-github-generator
+
+Source: [https://github.com/slsa-framework/slsa-github-generator/tree/main](https://github.com/slsa-framework/slsa-github-generator/tree/main)
+
+"This repository contains free tools to generate and verify **SLSA Build Level 3** provenance for native GitHub projects using GitHub Actions."
+
+## Verify:
+```
+$ ./slsa-verifier-linux-amd64 verify-artifact \
+   --provenance-path ./multiple.intoto.jsonl \
+   --source-uri github.com/stefanberger/test-slsa-attestation \
+   output1
+Verified signature against tlog entry index 153352180 at URL: https://rekor.sigstore.dev/api/v1/log/entries/108e9186e8c5677a28a091dad1d75e5d0dddeb13e625e63b6c45265304cd653b2e051509570b36e2
+Verified build using builder "https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@refs/tags/v2.0.0" at commit 4b02ee8aeea31551bcd7c98ed7f402d2a7260008
+Verifying artifact output1: PASSED
+
+PASSED: SLSA verification passed
+```
+
+## Details
+
 ```
 $ jq .payload < multiple.intoto.jsonl  | tr -d \" | base64 -d | jq
 {
